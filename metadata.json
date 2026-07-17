@@ -1,0 +1,6 @@
+{
+  "name": "CS LabCraft",
+  "description": "An interactive computer science and engineering learning platform with hands-on virtual labs, featuring an interactive operating systems simulation lab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
