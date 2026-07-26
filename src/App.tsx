@@ -14,6 +14,7 @@ import { SubjectId, Subject } from './types';
 import OSLab from './components/OSLab';
 import OSStructureLab from './components/OSStructureLab';
 import OSServicesLab from './components/OSServicesLab';
+import OSInstallationLab from './components/OSInstallationLab';
 
 const SUBJECT_CATALOG: Subject[] = [
   {
@@ -487,7 +488,7 @@ export default function App() {
                   setActiveLabId('os_services');
                   setCurrentScreen('lab_viewer');
                 }}
-                className="bg-slate-900 hover:bg-slate-900/80 border border-slate-800 hover:border-sky-500/40 rounded-2xl p-6 cursor-pointer transition-all duration-300 group shadow-lg relative overflow-hidden flex flex-col justify-between md:col-span-2 max-w-md md:mx-auto w-full"
+                className="bg-slate-900 hover:bg-slate-900/80 border border-slate-800 hover:border-sky-500/40 rounded-2xl p-6 cursor-pointer transition-all duration-300 group shadow-lg relative overflow-hidden flex flex-col justify-between"
               >
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-sky-500 to-emerald-500"></div>
                 <div>
@@ -509,6 +510,40 @@ export default function App() {
                 <div className="border-t border-slate-800/80 pt-4 flex items-center justify-between text-[10px] font-mono text-slate-500">
                   <span>Interactive Activity Matcher</span>
                   <span className="flex items-center gap-1 text-sky-400 font-bold group-hover:translate-x-1 transition-transform">
+                    <span>Launch</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+
+              {/* LAB-04 */}
+              <div 
+                onClick={() => {
+                  setActiveLabId('os_installation');
+                  setCurrentScreen('lab_viewer');
+                }}
+                className="bg-slate-900 hover:bg-slate-900/80 border border-slate-800 hover:border-blue-500/40 rounded-2xl p-6 cursor-pointer transition-all duration-300 group shadow-lg relative overflow-hidden flex flex-col justify-between"
+              >
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 to-cyan-500"></div>
+                <div>
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="p-2 bg-blue-500/10 rounded-xl border border-blue-500/20 text-blue-400">
+                      <Monitor className="w-5 h-5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-slate-950 text-blue-400 border border-blue-500/20 rounded">
+                      LAB-04 // ACTIVE
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-sans font-extrabold text-white mb-2 group-hover:text-blue-400 transition-colors">
+                    Installation of Operating system
+                  </h3>
+                  <p className="text-slate-400 text-xs leading-relaxed mb-4">
+                    Practice Windows 11 installation setup with Rufus bootable USB creation, UEFI BIOS / Boot Manager configuration, and disk partitioning.
+                  </p>
+                </div>
+                <div className="border-t border-slate-800/80 pt-4 flex items-center justify-between text-[10px] font-mono text-slate-500">
+                  <span>Windows 11 OS Setup Simulator</span>
+                  <span className="flex items-center gap-1 text-blue-400 font-bold group-hover:translate-x-1 transition-transform">
                     <span>Launch</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -546,8 +581,13 @@ export default function App() {
             title: 'Operating System Services',
             code: 'CS-301 // Lab-03',
             desc: 'Learn the 9 fundamental OS services and play the interactive matcher game to match Slide 74 real-world activities!'
+          },
+          os_installation: {
+            title: 'Installation of Operating system',
+            code: 'CS-301 // Lab-04',
+            desc: 'Simulate Rufus bootable media creation, UEFI BIOS boot priority, and Windows 11 disk partitioning installer step-by-step!'
           }
-        }[activeLabId as 'types_of_os' | 'os_structures' | 'os_services'] || {
+        }[activeLabId as 'types_of_os' | 'os_structures' | 'os_services' | 'os_installation'] || {
           title: 'Operating System Lab',
           code: 'CS-301',
           desc: 'Interactive lab sandbox environment.'
@@ -675,6 +715,7 @@ export default function App() {
                   {activeLabId === 'types_of_os' && <OSLab />}
                   {activeLabId === 'os_structures' && <OSStructureLab />}
                   {activeLabId === 'os_services' && <OSServicesLab />}
+                  {activeLabId === 'os_installation' && <OSInstallationLab />}
                 </div>
 
                 {/* Global beautiful styled footer dedicated to Meghraj Patil */}
